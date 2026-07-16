@@ -73,6 +73,8 @@ export async function POST(request: Request) {
         await stream.finalMessage();
       } catch (err) {
         console.error("[orbi-chat] Stream error:", err);
+        const msg = err instanceof Error ? err.message : String(err);
+        controller.enqueue(encoder.encode(`⚠️ ${msg}`));
       } finally {
         controller.close();
       }

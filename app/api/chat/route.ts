@@ -56,24 +56,21 @@ export async function POST(request: Request) {
 
   const encoder = new TextEncoder();
 
-  const stream = client.messages.stream({
-    model: "claude-opus-4-8",
-    max_tokens: 1024,
-    system: SYSTEM_PROMPT,
-    messages,
-  });
-
   const readable = new ReadableStream({
     async start(controller) {
       try {
-        for await (const event of stream) {
-          if (
-            event.type === "content_block_delta" &&
-            event.delta.type === "text_delta"
-          ) {
-            controller.enqueue(encoder.encode(event.delta.text));
-          }
-        }
+        const stream = client.messages.stream({
+          model: "claude-opus-4-8",
+          max_tokens: 1024,
+          system: SYSTEM_PROMPT,
+          messages,
+        });
+
+        stream.on("text", (textDelta) => {
+          controller.enqueue(encoder.encode(textDelta));
+        });
+
+        await stream.finalMessage();
       } catch (err) {
         console.error("[orbi-chat] Stream error:", err);
       } finally {

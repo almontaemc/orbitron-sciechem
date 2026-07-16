@@ -25,63 +25,108 @@ const QUICK_PROMPTS = [
   "Delivery to my country",
 ];
 
-const AUTO_REPLIES: Record<string, string> = {
-  quote:
-    "I can connect you with our sales team for a tailored quote. Could you share the product name, approximate quantity needed, and your location? I'll make sure the right specialist follows up within 2 hours.",
-  product:
-    "We carry 1,000+ products across six divisions — industrial chemicals, food ingredients, pharmaceuticals, petroleum solvents, laboratory equipment, and food & beverage inputs. Which product or category are you looking for?",
-  delivery:
-    "We deliver across Kenya, Uganda, Tanzania, Rwanda, Ethiopia, and South Sudan. Lead times vary by product and location. Share your city and the product you need, and I'll give you an accurate timeline.",
-  datasheet:
-    "We provide Certificates of Analysis (COA), MSDS, and technical data sheets for all products. Just tell me the product name and I'll arrange for the documentation to be sent to your email.",
-  default:
-    "Thanks for reaching out! I'm Orbi, your Orbitron Sciechem assistant. I can help with product enquiries, quotes, delivery information, and technical support. How can I help you today?",
-};
-
-function getReply(text: string): string {
-  const lower = text.toLowerCase();
-  if (lower.includes("quote") || lower.includes("price") || lower.includes("cost"))
-    return AUTO_REPLIES.quote;
-  if (lower.includes("product") || lower.includes("chemical") || lower.includes("find"))
-    return AUTO_REPLIES.product;
-  if (lower.includes("deliver") || lower.includes("ship") || lower.includes("country"))
-    return AUTO_REPLIES.delivery;
-  if (lower.includes("data") || lower.includes("sheet") || lower.includes("coa") || lower.includes("msds"))
-    return AUTO_REPLIES.datasheet;
-  return AUTO_REPLIES.default;
+function renderText(text: string) {
+  return text.split("\n").map((line, i) => {
+    const parts = line.split(/(\*\*.*?\*\*)/g);
+    return (
+      <span key={i}>
+        {i > 0 && <br />}
+        {parts.map((part, j) =>
+          part.startsWith("**") && part.endsWith("**") ? (
+            <strong key={j}>{part.slice(2, -2)}</strong>
+          ) : (
+            part
+          )
+        )}
+      </span>
+    );
+  });
 }
 
 export default function OrbiChat() {
-  const [open, setOpen]       = useState(false);
+  const [open, setOpen]         = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "orbi",
-      text: "👋 Hi! I'm **Orbi**, your Orbitron Sciechem assistant. Ask me about products, quotes, delivery, or technical support.",
+      text: "Hi! I'm **Orbi**, your Orbitron Sciechem assistant. Ask me about products, grades, delivery, quotes, or technical documents.",
     },
   ]);
-  const [input, setInput]     = useState("");
-  const [typing, setTyping]   = useState(false);
-  const bottomRef             = useRef<HTMLDivElement>(null);
+  const [input, setInput]       = useState("");
+  const [streaming, setStreaming] = useState(false);
+  const bottomRef               = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (open) bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, open, typing]);
+  }, [messages, open, streaming]);
 
-  const send = (text: string) => {
-    if (!text.trim()) return;
+  const send = async (text: string) => {
+    if (!text.trim() || streaming) return;
+
     const userMsg: Message = { role: "user", text: text.trim() };
-    setMessages((prev) => [...prev, userMsg]);
+    const updated = [...messages, userMsg];
+    setMessages(updated);
     setInput("");
-    setTyping(true);
-    setTimeout(() => {
-      setTyping(false);
-      setMessages((prev) => [...prev, { role: "orbi", text: getReply(text) }]);
-    }, 900 + Math.random() * 600);
+    setStreaming(true);
+
+    // Add empty orbi placeholder — dots show until text arrives
+    setMessages([...updated, { role: "orbi", text: "" }]);
+
+    try {
+      // Build API conversation: skip the opening greeting (index 0), map roles
+      const apiMessages = updated.slice(1).map((m) => ({
+        role: m.role === "orbi" ? "assistant" : "user",
+        content: m.text,
+      }));
+
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: apiMessages }),
+      });
+
+      if (!response.ok || !response.body) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value, { stream: true });
+        setMessages((prev) => {
+          const copy = [...prev];
+          copy[copy.length - 1] = {
+            role: "orbi",
+            text: copy[copy.length - 1].text + chunk,
+          };
+          return copy;
+        });
+      }
+    } catch {
+      setMessages((prev) => {
+        const copy = [...prev];
+        copy[copy.length - 1] = {
+          role: "orbi",
+          text: "I'm having trouble connecting right now. Please try again or call us at +254 742 651 823.",
+        };
+        return copy;
+      });
+    } finally {
+      setStreaming(false);
+    }
   };
 
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); }
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      send(input);
+    }
   };
+
+  const isEmptyStreaming =
+    streaming && messages[messages.length - 1]?.role === "orbi" && messages[messages.length - 1]?.text === "";
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
@@ -101,7 +146,7 @@ export default function OrbiChat() {
               <div>
                 <p className="font-heading font-black text-white text-sm tracking-wide">Chat with Orbi</p>
                 <p className="text-blue-300/70 text-[0.65rem] font-medium">
-                  Orbitron AI · Usually replies instantly
+                  Orbitron AI · Powered by Claude
                 </p>
               </div>
             </div>
@@ -130,38 +175,35 @@ export default function OrbiChat() {
                       : "bg-white text-gray-800 border border-gray-100 shadow-sm rounded-bl-sm"
                   }`}
                 >
-                  {msg.text.replace(/\*\*(.*?)\*\*/g, "$1")}
+                  {/* Show typing dots while waiting for first chunk */}
+                  {msg.role === "orbi" && msg.text === "" && isEmptyStreaming ? (
+                    <span className="flex gap-1 items-center py-0.5">
+                      {[0, 1, 2].map((j) => (
+                        <span
+                          key={j}
+                          className="w-1.5 h-1.5 rounded-full bg-gray-400"
+                          style={{ animation: `pulse 1.2s ease-in-out ${j * 0.2}s infinite` }}
+                        />
+                      ))}
+                    </span>
+                  ) : (
+                    renderText(msg.text)
+                  )}
                 </div>
               </div>
             ))}
-
-            {typing && (
-              <div className="flex justify-start">
-                <div className="w-7 h-7 rounded-full bg-navy-900 flex items-center justify-center mr-2 shrink-0">
-                  <Image src="/logo.png" alt="" width={16} height={16} className="object-contain" />
-                </div>
-                <div className="bg-white border border-gray-100 shadow-sm rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1 items-center">
-                  {[0, 1, 2].map((i) => (
-                    <span
-                      key={i}
-                      className="w-1.5 h-1.5 rounded-full bg-gray-400"
-                      style={{ animation: `pulse 1.2s ease-in-out ${i * 0.2}s infinite` }}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
             <div ref={bottomRef} />
           </div>
 
-          {/* Quick prompts */}
+          {/* Quick prompts — only on first message */}
           {messages.length <= 1 && (
             <div className="px-4 pt-2 pb-1 flex flex-wrap gap-1.5 bg-gray-50 border-t border-gray-100">
               {QUICK_PROMPTS.map((p) => (
                 <button
                   key={p}
                   onClick={() => send(p)}
-                  className="text-xs bg-white border border-gray-200 hover:border-acc-500 hover:text-acc-500 text-gray-600 rounded-full px-3 py-1.5 transition-colors font-medium"
+                  disabled={streaming}
+                  className="text-xs bg-white border border-gray-200 hover:border-acc-500 hover:text-acc-500 text-gray-600 rounded-full px-3 py-1.5 transition-colors font-medium disabled:opacity-50"
                 >
                   {p}
                 </button>
@@ -176,12 +218,13 @@ export default function OrbiChat() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onKey}
-              placeholder="Ask Orbi anything..."
-              className="flex-1 text-sm bg-gray-50 border border-gray-200 rounded-full px-4 py-2 focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800/20 transition-colors"
+              disabled={streaming}
+              placeholder={streaming ? "Orbi is thinking…" : "Ask Orbi anything…"}
+              className="flex-1 text-sm bg-gray-50 border border-gray-200 rounded-full px-4 py-2 focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800/20 transition-colors disabled:opacity-60"
             />
             <button
               onClick={() => send(input)}
-              disabled={!input.trim()}
+              disabled={!input.trim() || streaming}
               className="w-9 h-9 rounded-full bg-acc-500 hover:bg-acc-600 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center transition-colors shrink-0"
               aria-label="Send message"
             >
@@ -204,7 +247,6 @@ export default function OrbiChat() {
           <>
             <WhatsAppIcon size={20} />
             <span className="font-heading font-bold text-sm tracking-wide pr-1">Chat with Orbi</span>
-            {/* Pulse indicator */}
             <span className="relative flex w-2.5 h-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-acc-500 opacity-75" />
               <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-acc-500" />

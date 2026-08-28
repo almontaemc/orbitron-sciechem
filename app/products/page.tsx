@@ -6,7 +6,7 @@ import { DIVISIONS, PRODUCTS } from "@/lib/data";
 import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
-  title: "Products | Industrial Chemicals, Lab Equipment & Food Ingredients — Orbitron Sciechem",
+  title: "Products | Industrial Chemicals, Lab Equipment & Food Ingredients | Orbitron Sciechem",
   description:
     "Browse Orbitron Sciechem's 1,000+ product catalog: industrial chemicals, food ingredients, pharmaceutical raw materials, laboratory equipment, petroleum solvents, and food & beverage inputs.",
 };

@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
-  title: "Sugar Refinery Chemicals Kenya | Sugar Mill Chemical Supplier East Africa — Orbitron Sciechem",
+  title: "Sugar Refinery Chemicals Kenya | Sugar Mill Chemical Supplier East Africa | Orbitron Sciechem",
   description:
     "Orbitron Sciechem supplies all sugar refinery process chemicals in Kenya and East Africa: phosphoric acid, lime, activated carbon, flocculants, CIP chemicals, boiler water treatment, and cooling tower chemicals. Trusted by sugar mills across Kenya, Uganda, Tanzania, and Ethiopia.",
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "sugar processing chemicals Nairobi",
   ],
   openGraph: {
-    title: "Sugar Refinery Chemicals Supplier — Orbitron Sciechem Kenya",
+    title: "Sugar Refinery Chemicals Supplier | Orbitron Sciechem Kenya",
     description:
       "Complete chemical solutions for sugar mills and refineries across East Africa: process chemicals, boiler treatment, cooling tower, CIP, water treatment, and laboratory chemicals.",
   },
@@ -154,7 +154,7 @@ export default function SugarRefinery() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Service",
-            "name": "Sugar Refinery Chemical Supply — Orbitron Sciechem",
+            "name": "Sugar Refinery Chemical Supply | Orbitron Sciechem",
             "description": "Complete chemical solutions for sugar mills and refineries in Kenya and East Africa. Process chemicals, boiler water treatment, cooling tower, CIP, water treatment, and laboratory chemicals.",
             "provider": {
               "@type": "Organization",
@@ -217,7 +217,7 @@ export default function SugarRefinery() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: "Factory",     title: "Single-Source Supplier",  desc: "All 7 chemical categories for your sugar mill from one trusted supplier — process, boiler, cooling, CIP, water treatment, lab." },
+              { icon: "Factory",     title: "Single-Source Supplier",  desc: "All 7 chemical categories for your sugar mill from one trusted supplier: process, boiler, cooling, CIP, water treatment, lab." },
               { icon: "PackageCheck",title: "Buffer Stock Maintained",  desc: "Critical chemicals always in stock at our Nairobi warehouse for immediate dispatch to your factory." },
               { icon: "Truck",       title: "Mill-Direct Delivery",     desc: "Delivery to sugar mills across Kenya, Uganda, Tanzania, and Ethiopia with HAZMAT-compliant transport." },
               { icon: "Microscope",  title: "Technical Support",        desc: "Chemical engineers available for dosage advice, troubleshooting, and formulation support." },
@@ -315,7 +315,7 @@ export default function SugarRefinery() {
           </h2>
           <div className="space-y-4 text-gray-600 leading-relaxed">
             <p>
-              Orbitron Sciechem Limited is a leading supplier of <strong>sugar refinery chemicals in Kenya</strong> and across East Africa. We supply all process chemicals required in a modern sugar mill — from raw juice treatment and clarification through to crystallisation, CIP cleaning, boiler water management, and quality control laboratory chemicals.
+              Orbitron Sciechem Limited is a leading supplier of <strong>sugar refinery chemicals in Kenya</strong> and across East Africa. We supply all process chemicals required in a modern sugar mill, from raw juice treatment and clarification through to crystallisation, CIP cleaning, boiler water management, and quality control laboratory chemicals.
             </p>
             <p>
               Our <strong>phosphoric acid for sugar clarification</strong>, <strong>lime (calcium hydroxide)</strong> for the defecation process, and <strong>activated carbon for sugar decolourisation</strong> are sourced from GMP and ISO-certified manufacturers in Europe and Asia, with full Certificates of Analysis and KEBS compliance for every batch.
@@ -324,7 +324,7 @@ export default function SugarRefinery() {
               For <strong>boiler water treatment in sugar factories</strong>, we supply sodium sulfite (oxygen scavenger), antiscalants, and polymer dispersants to protect your evaporators, heat exchangers, and steam systems from corrosion and scale buildup.
             </p>
             <p>
-              Our <strong>CIP chemicals for sugar mills</strong> include caustic soda, nitric acid, phosphoric acid, and peracetic acid sanitisers — covering alkaline, acid, and biocidal cleaning cycles for all food-contact surfaces and processing equipment.
+              Our <strong>CIP chemicals for sugar mills</strong> include caustic soda, nitric acid, phosphoric acid, and peracetic acid sanitisers, covering alkaline, acid, and biocidal cleaning cycles for all food-contact surfaces and processing equipment.
             </p>
             <p>
               We deliver to sugar mills across Kenya (Mumias, Chemelil, Sony, Nzoia, Butali, Kibos, West Kenya, Kwale), Uganda (Kakira, Sugar Corporation of Uganda), Tanzania (Kilombero, TPC, Mtibwa), and Ethiopia. Contact our industrial chemicals team for pricing, delivery schedules, and technical consultation.

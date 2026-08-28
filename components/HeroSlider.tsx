@@ -17,7 +17,7 @@ const SLIDES = [
   {
     id: 2,
     headline: "Precision Lab Equipment & Analytical Reagents",
-    sub: "Complete laboratory solutions — from instruments to consumables.",
+    sub: "Complete laboratory solutions, from instruments to consumables.",
     image: "https://images.pexels.com/photos/9243566/pexels-photo-9243566.jpeg?auto=compress&cs=tinysrgb&w=1920",
     cta1: { label: "Browse Lab Equipment", href: "/products#laboratory" },
     cta2: { label: "Talk to a Specialist",  href: "/contact" },

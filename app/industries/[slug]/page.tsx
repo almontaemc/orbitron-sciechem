@@ -125,7 +125,7 @@ export default async function IndustryPage({ params }: Props) {
                 Ready to get started?
               </p>
               <p className="text-white/50 text-sm leading-relaxed mb-6">
-                Talk to our team about your {industry.title.toLowerCase()} chemical requirements — specs, pricing and delivery.
+                Talk to our team about your {industry.title.toLowerCase()} chemical requirements: specs, pricing and delivery.
               </p>
               <div className="space-y-3">
                 <Link

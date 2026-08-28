@@ -6,13 +6,13 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "About Orbitron Sciechem | Our Story, Mission & Vision",
   description:
-    "Learn about Orbitron Sciechem Limited — Africa's trusted chemical and lab solutions hub. Our story, mission, values, and certifications.",
+    "Learn about Orbitron Sciechem Limited, Africa's trusted chemical and lab solutions hub. Our story, mission, values, and certifications.",
 };
 
 const VALUES = [
   { title: "Purpose-Driven",    desc: "Every decision is guided by the impact we create for our clients and communities." },
   { title: "Excellence",        desc: "We hold ourselves to the highest standards in product quality, service, and safety." },
-  { title: "Partnership",       desc: "We build long-term relationships, not transactions — your success is our success." },
+  { title: "Partnership",       desc: "We build long-term relationships, not transactions. Your success is our success." },
   { title: "Global Thinking",   desc: "World-class sourcing combined with deep local market knowledge." },
   { title: "Sustainability",    desc: "Responsible sourcing and environmental stewardship in every decision." },
   { title: "Integrity",         desc: "Transparent, honest dealings with every client, supplier, and partner." },
@@ -42,7 +42,7 @@ export default function About() {
             <span className="text-acc-400">Chemical &amp; Lab Solutions Hub</span>
           </h1>
           <p className="text-white/60 text-xl max-w-2xl mx-auto leading-relaxed">
-            Founded in Nairobi, Kenya — built to bridge global chemical innovation with East African industrial growth.
+            Founded in Nairobi, Kenya, built to bridge global chemical innovation with East African industrial growth.
           </p>
         </div>
       </section>
@@ -61,7 +61,7 @@ export default function About() {
                   Orbitron Sciechem Limited was founded with a clear mission: to give East African industries direct access to the same world-class chemical and laboratory solutions that fuel industrial growth everywhere else.
                 </p>
                 <p>
-                  We operate as a multinational importer and distributor, building direct partnerships with leading manufacturers across Europe, Asia, and North America. These partnerships allow us to maintain consistent supply, competitive pricing, and full product documentation — from MSDS sheets to Certificates of Analysis.
+                  We operate as a multinational importer and distributor, building direct partnerships with leading manufacturers across Europe, Asia, and North America. These partnerships allow us to maintain consistent supply, competitive pricing, and full product documentation, from MSDS sheets to Certificates of Analysis.
                 </p>
                 <p>
                   Today, we serve 500+ active clients across six countries, operating six specialised divisions that cover industrial chemicals, food processing, pharmaceuticals, petroleum solvents, laboratory equipment, and food &amp; beverage inputs.
@@ -157,7 +157,7 @@ export default function About() {
                 Business Success &amp; Environmental Responsibility Go Hand in Hand
               </h2>
               <p className="text-gray-600 leading-relaxed mb-8">
-                Our sustainability framework guides every decision — from supplier selection to packaging choices and distribution methods. We partner with manufacturers who meet our environmental and ethical standards.
+                Our sustainability framework guides every decision, from supplier selection to packaging choices and distribution methods. We partner with manufacturers who meet our environmental and ethical standards.
               </p>
               <ul className="space-y-3.5">
                 {[

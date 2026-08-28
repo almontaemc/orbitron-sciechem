@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPin, Package, Truck, FlaskConical, Shield, Warehouse, Thermometer, Zap, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Infrastructure | Warehouse, Storage & Quality Labs — Orbitron Sciechem",
+  title: "Infrastructure | Warehouse, Storage & Quality Labs | Orbitron Sciechem",
   description: "Explore Orbitron Sciechem's state-of-the-art warehouse, bulk liquid storage, quality control laboratory, HAZMAT-certified fleet and compliance certifications in Nairobi, Kenya.",
 };
 
@@ -21,7 +21,7 @@ const WAREHOUSE_SPECS = [
   { icon: Warehouse,    label: "Covered Storage",          value: "10,000+ sq ft purpose-built chemical warehouse" },
   { icon: Thermometer,  label: "Temperature Zones",        value: "Ambient, cool-store and controlled temperature bays" },
   { icon: Package,      label: "Racking & Bulk Storage",   value: "Pallet racking + ground-level bulk zones for drums & IBCs" },
-  { icon: Shield,       label: "Segregation",              value: "MSDS-compliant chemical segregation — acids, alkalis, oxidisers, flammables" },
+  { icon: Shield,       label: "Segregation",              value: "MSDS-compliant chemical segregation: acids, alkalis, oxidisers, flammables" },
   { icon: Zap,          label: "Safety Systems",           value: "CCTV, fire suppression, spill bunds and emergency eyewash stations" },
   { icon: Clock,        label: "Inventory Management",     value: "Real-time stock tracking with same-day dispatch capability" },
 ];
@@ -78,11 +78,11 @@ export default function InfrastructurePage() {
             <span className="text-acc-400">East Africa</span> at Scale
           </h1>
           <p className="text-white/65 text-lg max-w-xl leading-relaxed mb-8">
-            Purpose-built warehousing, bulk liquid storage, in-house quality labs and a HAZMAT-certified fleet — the backbone of reliable chemical supply across 6 countries.
+            Purpose-built warehousing, bulk liquid storage, in-house quality labs and a HAZMAT-certified fleet: the backbone of reliable chemical supply across 6 countries.
           </p>
           <div className="flex items-center gap-2 text-white/40 text-sm font-heading">
             <MapPin size={14} className="text-acc-500" />
-            Nairobi, Kenya — serving Kenya, Uganda, Tanzania, Rwanda, Ethiopia & South Sudan
+            Nairobi, Kenya · serving Kenya, Uganda, Tanzania, Rwanda, Ethiopia & South Sudan
           </div>
         </div>
       </section>
@@ -109,12 +109,12 @@ export default function InfrastructurePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">01 — Warehouse & Distribution</p>
+              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">01 · Warehouse & Distribution</p>
               <h2 className="font-heading font-black text-navy-900 text-3xl sm:text-4xl mb-5 leading-tight">
                 Nairobi Distribution Centre
               </h2>
               <p className="text-gray-600 leading-relaxed mb-8">
-                Our 10,000+ sq ft purpose-built warehouse in Nairobi is the logistics heart of Orbitron Sciechem. Designed to MSDS chemical storage standards, it holds over 1,000 product SKUs across temperature-zoned bays — enabling same-day dispatch for in-stock orders and next-day delivery across Greater Nairobi.
+                Our 10,000+ sq ft purpose-built warehouse in Nairobi is the logistics heart of Orbitron Sciechem. Designed to MSDS chemical storage standards, it holds over 1,000 product SKUs across temperature-zoned bays, enabling same-day dispatch for in-stock orders and next-day delivery across Greater Nairobi.
               </p>
               <div className="space-y-4">
                 {WAREHOUSE_SPECS.map(({ icon: Icon, label, value }) => (
@@ -175,7 +175,7 @@ export default function InfrastructurePage() {
               />
             </div>
             <div className="order-1 lg:order-2">
-              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">02 — Bulk Liquid Storage</p>
+              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">02 · Bulk Liquid Storage</p>
               <h2 className="font-heading font-black text-white text-3xl sm:text-4xl mb-5 leading-tight">
                 500+ MT Bulk<br />Chemical Storage
               </h2>
@@ -200,9 +200,9 @@ export default function InfrastructurePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
-              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">03 — Quality Control Laboratory</p>
+              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">03 · Quality Control Laboratory</p>
               <h2 className="font-heading font-black text-navy-900 text-3xl sm:text-4xl mb-5 leading-tight">
-                In-House QC Lab — Every Batch Tested
+                In-House QC Lab · Every Batch Tested
               </h2>
               <p className="text-gray-600 leading-relaxed mb-8">
                 Every product that enters our warehouse undergoes incoming quality inspection in our in-house analytical laboratory before release to customers. Our QC lab is equipped with modern analytical instruments and follows ISO and pharmacopoeial testing protocols to ensure every shipment meets specification.
@@ -243,19 +243,19 @@ export default function InfrastructurePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">04 — Logistics & Fleet</p>
+              <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">04 · Logistics & Fleet</p>
               <h2 className="font-heading font-black text-white text-3xl sm:text-4xl mb-5 leading-tight">
                 HAZMAT-Certified<br />
                 <span className="text-acc-400">30+ Vehicle Fleet</span>
               </h2>
               <p className="text-white/60 leading-relaxed mb-8">
-                Our owned and contracted delivery fleet is fully HAZMAT certified for dangerous goods transport. From small express deliveries within Nairobi to bulk tanker consignments to Uganda, Tanzania, Rwanda, Ethiopia and South Sudan — we manage the last mile.
+                Our owned and contracted delivery fleet is fully HAZMAT certified for dangerous goods transport. From small express deliveries within Nairobi to bulk tanker consignments to Uganda, Tanzania, Rwanda, Ethiopia and South Sudan, we manage the last mile.
               </p>
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {[
                   { label: "Express Vans", detail: "Next-day delivery within Kenya" },
                   { label: "Flatbed Trucks", detail: "Bulk drum & IBC transport" },
-                  { label: "Tanker Fleet", detail: "Liquid bulk — 5,000–30,000 L" },
+                  { label: "Tanker Fleet", detail: "Liquid bulk, 5,000-30,000 L" },
                   { label: "Reefer Units", detail: "Temperature-sensitive cargo" },
                 ].map((v) => (
                   <div key={v.label} className="bg-white/5 border border-white/10 rounded-xl p-4">
@@ -336,7 +336,7 @@ export default function InfrastructurePage() {
             Ready to source from a supplier with real infrastructure?
           </h2>
           <p className="text-white/50 mb-8 leading-relaxed">
-            Talk to our team about your chemical supply requirements — bulk, drum or express.
+            Talk to our team about your chemical supply requirements: bulk, drum or express.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact#quote" className="inline-flex items-center justify-center gap-2 bg-acc-500 hover:bg-acc-600 text-white font-heading font-bold px-8 py-3.5 rounded-full transition-all">

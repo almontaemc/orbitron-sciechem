@@ -68,7 +68,7 @@ export default function OrbiChat() {
     setInput("");
     setStreaming(true);
 
-    // Add empty orbi placeholder — dots show until text arrives
+    // Add empty orbi placeholder: dots show until text arrives
     setMessages([...updated, { role: "orbi", text: "" }]);
 
     try {
@@ -195,7 +195,7 @@ export default function OrbiChat() {
             <div ref={bottomRef} />
           </div>
 
-          {/* Quick prompts — only on first message */}
+          {/* Quick prompts: only on first message */}
           {messages.length <= 1 && (
             <div className="px-4 pt-2 pb-1 flex flex-wrap gap-1.5 bg-gray-50 border-t border-gray-100">
               {QUICK_PROMPTS.map((p) => (

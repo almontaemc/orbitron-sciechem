@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!product) return {};
   return {
     title: `${product.name} | Orbitron Sciechem`,
-    description: product.tagline + " — Available in East Africa from Orbitron Sciechem Limited.",
+    description: product.tagline + ". Available in East Africa from Orbitron Sciechem Limited.",
   };
 }
 

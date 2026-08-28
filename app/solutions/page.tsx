@@ -5,7 +5,7 @@ import { SOLUTIONS } from "@/lib/data";
 import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
-  title: "Solutions | Technical, Logistics & Custom Chemical Services — Orbitron Sciechem",
+  title: "Solutions | Technical, Logistics & Custom Chemical Services | Orbitron Sciechem",
   description:
     "End-to-end chemical solutions: technical consulting, quality assurance, logistics & distribution, supply chain management, and custom formulations across East Africa.",
 };
@@ -40,7 +40,7 @@ export default function Solutions() {
             <span className="text-acc-400">Chemical Solutions</span>
           </h1>
           <p className="text-white/60 text-xl max-w-2xl mx-auto leading-relaxed">
-            Expert guidance for every chemical challenge — from sourcing and
+            Expert guidance for every chemical challenge, from sourcing and
             formulation to delivery and compliance.
           </p>
 
@@ -170,7 +170,7 @@ export default function Solutions() {
             </h2>
             <p className="mt-4 text-white/50 max-w-xl mx-auto">
               Whether you need a single product or a fully managed chemical
-              supply chain — we handle it from source to site.
+              supply chain, we handle it from source to site.
             </p>
           </div>
 

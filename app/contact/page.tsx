@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { CONTACT } from "@/lib/data";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Orbitron Sciechem | Get a Quote · Nairobi, Kenya",
@@ -14,7 +15,7 @@ const CONTACT_ITEMS = [
     label: "Phone",
     value: CONTACT.phone,
     href: `tel:${CONTACT.phone.replace(/\s/g, "")}`,
-    note: "Mon–Fri 8am–6pm · Sat 9am–2pm",
+    note: "Mon-Fri 8am-6pm · Sat 9am-2pm",
   },
   {
     icon: Mail,
@@ -37,18 +38,6 @@ const CONTACT_ITEMS = [
     href: null,
     note: CONTACT.hours.saturday,
   },
-];
-
-const INDUSTRIES = [
-  "Manufacturing",
-  "Food & Beverage",
-  "Pharmaceuticals",
-  "Water Treatment",
-  "Petroleum & Energy",
-  "Research / Laboratory",
-  "Agriculture",
-  "Government / Institution",
-  "Other",
 ];
 
 export default function Contact() {
@@ -171,95 +160,11 @@ export default function Contact() {
                 within 2 business hours.
               </p>
 
-              <form className="space-y-5">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                      Full Name <span className="text-acc-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="John Kamau"
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/10 transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                      Company Name
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Acme Industries Ltd."
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/10 transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                      Email Address <span className="text-acc-500">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="you@company.com"
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/10 transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="+254 7XX XXX XXX"
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/10 transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                    Industry
-                  </label>
-                  <select className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/10 transition-all bg-white">
-                    <option value="">Select your industry</option>
-                    {INDUSTRIES.map((i) => (
-                      <option key={i}>{i}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">
-                    Message / Product Inquiry{" "}
-                    <span className="text-acc-500">*</span>
-                  </label>
-                  <textarea
-                    required
-                    rows={5}
-                    placeholder="Describe the products you need, quantities, specifications, or any questions you have..."
-                    className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/10 transition-all resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-navy-950 hover:bg-navy-800 text-white font-heading font-bold py-4 rounded-full text-sm transition-colors shadow-lg"
-                >
-                  Send Message — We Respond Within 2 Hours
-                </button>
-
-                <p className="text-xs text-gray-400 text-center">
-                  By submitting, you agree to our{" "}
-                  <a href="/privacy-policy" className="underline hover:text-gray-600">
-                    privacy policy
-                  </a>
-                  . We never share your information with third parties.
-                </p>
-              </form>
+              <ContactForm
+                variant="full"
+                source="Contact Page"
+                buttonLabel="Send Message · We Respond Within 2 Hours"
+              />
             </div>
           </div>
         </div>

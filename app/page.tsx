@@ -4,12 +4,13 @@ import { ArrowRight, CheckCircle2, Star } from "lucide-react";
 import { STATS, DIVISIONS, INDUSTRIES, WHY_CHOOSE, PROCESS_STEPS, TESTIMONIALS } from "@/lib/data";
 import HeroSlider from "@/components/HeroSlider";
 import Icon from "@/components/Icon";
+import ContactForm from "@/components/ContactForm";
 
 export default function Home() {
   return (
     <>
       {/* ═══════════════════════════════════════════════════════
-          HERO — sliding banner
+          HERO: sliding banner
       ═══════════════════════════════════════════════════════ */}
       <HeroSlider />
 
@@ -93,7 +94,7 @@ export default function Home() {
           <div className="text-center mb-14">
             <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">Our Portfolio</p>
             <h2 className="font-heading font-black text-navy-900 text-3xl sm:text-4xl">Six Business Divisions</h2>
-            <p className="mt-4 text-gray-500 max-w-xl mx-auto">From raw industrial chemicals to precision laboratory instruments — everything your business needs, from one trusted supplier.</p>
+            <p className="mt-4 text-gray-500 max-w-xl mx-auto">From raw industrial chemicals to precision laboratory instruments. Everything your business needs, from one trusted supplier.</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -144,7 +145,7 @@ export default function Home() {
           <div className="text-center mb-14">
             <p className="text-acc-400 font-heading font-bold text-sm tracking-widest uppercase mb-3">Industries We Serve</p>
             <h2 className="font-heading font-black text-white text-3xl sm:text-4xl">Powering 8+ Sectors Across East Africa</h2>
-            <p className="mt-4 text-white/50 max-w-xl mx-auto">Whether you&apos;re in manufacturing, healthcare, agriculture or government — we have the right chemical solution.</p>
+            <p className="mt-4 text-white/50 max-w-xl mx-auto">Whether you&apos;re in manufacturing, healthcare, agriculture or government, we have the right chemical solution.</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -216,7 +217,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">Our Process</p>
-            <h2 className="font-heading font-black text-navy-900 text-3xl sm:text-4xl">How We Work — 5 Simple Steps</h2>
+            <h2 className="font-heading font-black text-navy-900 text-3xl sm:text-4xl">How We Work in 5 Simple Steps</h2>
           </div>
 
           <div className="relative">
@@ -334,14 +335,14 @@ export default function Home() {
               <p className="text-acc-500 font-heading font-bold text-sm tracking-widest uppercase mb-3">Get in Touch</p>
               <h2 className="font-heading font-black text-navy-900 text-3xl sm:text-4xl mb-5">Let&apos;s Start a Conversation</h2>
               <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                Whether you need a quote, technical advice, or want to become a partner — our team is ready to assist. We respond within 2 business hours.
+                Whether you need a quote, technical advice, or want to become a partner, our team is ready to assist. We respond within 2 business hours.
               </p>
               <div className="space-y-5">
                 {[
                   { label: "Phone", value: "+254 742 651 823", href: "tel:+254742651823" },
                   { label: "Email", value: "info@orbitronsciechem.com", href: "mailto:info@orbitronsciechem.com" },
                   { label: "Address", value: "Hillpark Business Park, Go-Down 4, Nairobi, Kenya", href: null },
-                  { label: "Hours", value: "Mon–Fri 8am–6pm · Sat 9am–2pm", href: null },
+                  { label: "Hours", value: "Mon-Fri 8am-6pm · Sat 9am-2pm", href: null },
                 ].map((c) => (
                   <div key={c.label} className="flex gap-4">
                     <div className="w-10 h-10 rounded-lg bg-navy-900 flex items-center justify-center shrink-0">
@@ -363,50 +364,7 @@ export default function Home() {
             {/* Form */}
             <div className="bg-white rounded-2xl shadow-xl p-8">
               <h3 className="font-heading font-black text-navy-900 text-xl mb-6">Send Us a Message</h3>
-              <form className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">Full Name *</label>
-                    <input type="text" required placeholder="John Doe" className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800 transition-colors" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">Company Name</label>
-                    <input type="text" placeholder="Acme Ltd." className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800 transition-colors" />
-                  </div>
-                </div>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">Email *</label>
-                    <input type="email" required placeholder="you@company.com" className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800 transition-colors" />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">Phone</label>
-                    <input type="tel" placeholder="+254 7XX XXX XXX" className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800 transition-colors" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">Industry</label>
-                  <select className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800 transition-colors bg-white">
-                    <option value="">Select your industry</option>
-                    {["Manufacturing", "Food & Beverage", "Pharmaceuticals", "Water Treatment", "Petroleum & Energy", "Research / Laboratory", "Agriculture", "Government / Institution", "Other"].map((i) => (
-                      <option key={i}>{i}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-heading font-bold text-gray-500 uppercase tracking-wider mb-1.5">Message / Product Inquiry *</label>
-                  <textarea required rows={4} placeholder="Describe the products you need, quantities, and any specific requirements..." className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-navy-800 focus:ring-1 focus:ring-navy-800 transition-colors resize-none" />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-navy-900 hover:bg-navy-800 text-white font-heading font-bold py-3.5 rounded-full text-sm transition-colors"
-                >
-                  Send Message
-                </button>
-                <p className="text-xs text-gray-400 text-center">
-                  By submitting, you agree to our privacy policy. We do not share your information.
-                </p>
-              </form>
+              <ContactForm variant="compact" source="Homepage" />
             </div>
           </div>
         </div>

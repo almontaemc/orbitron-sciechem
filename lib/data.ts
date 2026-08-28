@@ -102,7 +102,7 @@ export const DIVISIONS = [
     title: "Industrial Chemicals",
     icon: "Factory",
     color: "from-blue-900 to-blue-800",
-    products: ["Caustic Soda (Flakes / Pearls)", "Sodium Hypochlorite", "Hydrochloric Acid", "Sulfuric Acid", "Nitric Acid", "Ammonia Solution", "Sodium Silicate", "Industrial Ethanol"],
+    products: ["Caustic Soda (Flakes / Pearls)", "Sodium Hypochlorite", "Hydrochloric Acid", "Sulfuric Acid", "Nitric Acid", "Ammonia Solution", "Sodium Silicate", "Industrial Ethanol", "Expandable Polystyrene (EPS)"],
   },
   {
     id: "food",
@@ -251,6 +251,30 @@ export const PRODUCTS: Product[] = [
     grades: ["95% Rectified", "99% Anhydrous", "Denatured (IDA)"],
     packaging: ["25 L jerricans", "200 L drums", "Bulk IBC"],
     casNumber: "64-17-5",
+  },
+  {
+    slug: "expandable-polystyrene-eps",
+    name: "Expandable Polystyrene (EPS)",
+    divisionId: "industrial",
+    image: "https://images.pexels.com/photos/18372333/pexels-photo-18372333.jpeg?auto=compress&cs=tinysrgb&w=800",
+    tagline: "Raw polystyrene resin beads for foam packaging, EPS panels, and insulation",
+    description: "Expandable Polystyrene (EPS) is a rigid, closed-cell polystyrene resin supplied as small beads pre-impregnated with a pentane blowing agent. It is the raw material — not the finished “Styrofoam” product — that customers expand with steam and then mould or fuse into blocks, boards, panels, and shaped packaging. Once processed, EPS is roughly 98% air and 2% polystyrene, giving an exceptionally lightweight material with excellent thermal insulation, shock absorption, and moisture resistance. Orbitron Sciechem supplies packaging-grade (fine bead), construction and insulation-grade (coarse bead), and flame-retardant EPS across Kenya and East Africa, with technical data sheets and consistent lot-to-lot quality.",
+    applications: [
+      "EPS wall panels & prefabricated building systems",
+      "Insulation boards for roofs, floors, cold rooms & ceilings",
+      "Protective packaging for electronics, appliances & glassware",
+      "Cold-chain boxes for fish, horticultural produce & pharmaceuticals",
+      "Lightweight concrete, void formers & geofoam fill in construction",
+      "Moulded shapes, cornices, decorative mouldings & display packaging",
+    ],
+    grades: [
+      "Packaging Grade (fine bead, 0.4–0.7 mm)",
+      "Construction & Insulation Grade (coarse bead, 1.0–2.5 mm)",
+      "Block Moulding Grade",
+      "Flame-Retardant (FR) Grade",
+    ],
+    packaging: ["25 kg PE-lined bags", "500 kg / 1,000 kg jumbo bags", "Full container load (FCL) bulk"],
+    casNumber: "9003-53-6",
   },
 
   /* ── Food Processing Chemicals ── */
